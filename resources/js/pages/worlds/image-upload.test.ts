@@ -5,7 +5,7 @@ import type { JSONContent } from '@tiptap/core';
 import Image from '@tiptap/extension-image';
 import { Markdown } from '@tiptap/markdown';
 import StarterKit from '@tiptap/starter-kit';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { uploadEditorImage } from './image-upload';
 

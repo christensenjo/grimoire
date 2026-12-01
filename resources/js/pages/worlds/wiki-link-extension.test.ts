@@ -3,7 +3,7 @@
 import { Editor } from '@tiptap/core';
 import { Markdown } from '@tiptap/markdown';
 import StarterKit from '@tiptap/starter-kit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import { createWikiLinkExtension, type WikiLinkFile, wikiLinkHrefFromTarget } from './wiki-link-extension';
 
