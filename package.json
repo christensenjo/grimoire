@@ -49,8 +49,7 @@
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
         "jsdom": "^28.1.0",
-        "shadcn": "^3.8.5",
-        "vitest": "^4.1.12"
+        "shadcn": "^3.8.5"
     },
     "packageManager": "pnpm@10.29.1"
 }
