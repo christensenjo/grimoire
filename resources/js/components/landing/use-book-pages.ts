@@ -13,6 +13,8 @@ const RESTING_PEEL = { x: 38, y: 32 };
 const LIFTED_PEEL = { x: 104, y: 78 };
 /** The share of the ink that has bloomed by the time a page lands. */
 const BLOOM_AT_LANDING = 0.6;
+/** How far over a leaf must be before its reverse stops being bare paper and shows its printed page. */
+const PRINT_APPEARS_AT = 0.86;
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -42,6 +44,7 @@ export interface BookRefs {
     flap: RefObject<HTMLDivElement | null>;
     cast: RefObject<HTMLDivElement | null>;
     crease: RefObject<HTMLDivElement | null>;
+    veil: RefObject<HTMLDivElement | null>;
 }
 
 /**
@@ -50,7 +53,7 @@ export interface BookRefs {
  */
 export function useBookPages(count: number, refs: BookRefs) {
     const [leaves, setLeaves] = useState<Leaves>({ lower: 0, upper: 1 % count, blooming: null });
-    const { book, leaf, flat, flap, cast, crease } = refs;
+    const { book, leaf, flat, flap, cast, crease, veil } = refs;
 
     const current = useRef(0);
     const corner = useRef<Point | null>(null);
@@ -67,7 +70,7 @@ export function useBookPages(count: number, refs: BookRefs) {
     const paint = useCallback(() => {
         const { width, height } = size.current;
 
-        if (!corner.current || !flat.current || !flap.current || !cast.current || !crease.current || width === 0) {
+        if (!corner.current || !flat.current || !flap.current || !cast.current || !crease.current || !veil.current || width === 0) {
             return;
         }
 
@@ -89,7 +92,8 @@ export function useBookPages(count: number, refs: BookRefs) {
         cast.current.style.opacity = shade;
         crease.current.style.transform = fold.creaseTransform;
         crease.current.style.opacity = shade;
-    }, [cast, crease, flap, flat]);
+        veil.current.style.opacity = String(Math.min(1, (1 - turned) / (1 - PRINT_APPEARS_AT)));
+    }, [cast, crease, flap, flat, veil]);
 
     const setBloom = useCallback(
         (value: number) => {
@@ -114,7 +118,7 @@ export function useBookPages(count: number, refs: BookRefs) {
                 corner.current = constrainCorner(
                     {
                         x: from.x + (to.x - from.x) * eased,
-                        y: from.y + (to.y - from.y) * eased - Math.sin(eased * Math.PI) * height * 0.13,
+                        y: from.y + (to.y - from.y) * eased - Math.sin(eased * Math.PI) * height * 0.08,
                     },
                     width,
                     height,
@@ -180,7 +184,8 @@ export function useBookPages(count: number, refs: BookRefs) {
             current.current = index;
             corner.current = { x: width, y: height };
             bloomStart.current = performance.now();
-            setLeaves({ lower: index, upper: (index + 1) % count, blooming: index });
+            // Swap the pages in the same frame the fold resets, or the old folio flashes back.
+            flushSync(() => setLeaves({ lower: index, upper: (index + 1) % count, blooming: index }));
 
             const next = queued.current;
             queued.current = null;

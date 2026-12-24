@@ -204,6 +204,11 @@
     opacity: 0.8;
 }
 
+/* The dark painting already falls away here; a full reserve would bury the engraving. */
+.dark .landing-reserve {
+    opacity: 0.3;
+}
+
 /* Paintings */
 
 .landing-painting-edge {
@@ -280,6 +285,19 @@
     filter: drop-shadow(-3px 5px 9px rgb(var(--landing-shadow) / 0.3));
 }
 
+/* A brass-lit paper edge, so the curl reads against a dark page. */
+.dark .landing-flap {
+    filter: drop-shadow(-1px -1px 0 rgb(205 180 134 / 0.75)) drop-shadow(-4px 5px 9px rgb(0 0 0 / 0.55));
+}
+
+.landing-reverse {
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.35), transparent 45%), #f3f0e7;
+}
+
+.dark .landing-reverse {
+    background: linear-gradient(115deg, rgb(216 200 168 / 0.07), transparent 45%), #2a2e2d;
+}
+
 .landing-shade {
     position: absolute;
     top: 0;
@@ -308,7 +326,7 @@
 }
 
 .dark .landing-shade-crease {
-    background: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.12) 16%, rgb(216 200 168 / 0.17) 36%, rgb(0 0 0 / 0.05) 62%, rgb(0 0 0 / 0.3));
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.12) 16%, rgb(216 200 168 / 0.26) 36%, rgb(0 0 0 / 0.05) 62%, rgb(0 0 0 / 0.3));
 }
 
 .landing-hint {
@@ -343,8 +361,8 @@
 }
 
 .landing-emboss {
-    fill: #3f1219;
-    filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.2));
+    fill: #cda294;
+    filter: drop-shadow(0 -1px 0 rgb(0 0 0 / 0.45));
 }
 
 /* Ornament */
@@ -364,7 +382,8 @@
 
 .landing-vine-corner {
     opacity: 0.7;
-    mask-image: linear-gradient(90deg, #000 55%, transparent);
+    /* Eased stops: the cut end of the border dissolves instead of stopping. */
+    mask-image: linear-gradient(90deg, #000 38%, rgb(0 0 0 / 0.72) 54%, rgb(0 0 0 / 0.32) 70%, rgb(0 0 0 / 0.08) 84%, transparent 94%);
 }
 
 /* Sections below the fold */

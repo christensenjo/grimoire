@@ -13,7 +13,7 @@ export function ClosingCall() {
         >
             <VineCorner className="top-8 left-4 hidden h-96 w-auto md:block lg:left-[6%]" />
             <VineCorner className="right-4 bottom-8 hidden h-96 w-auto -scale-100 md:block lg:right-[6%]" />
-            <SquaredCircle className="top-1/2 left-1/2 hidden size-176 -translate-1/2 text-(--landing-brass) opacity-[0.16] dark:block" />
+            <SquaredCircle className="top-1/2 left-1/2 hidden size-176 -translate-1/2 text-(--landing-brass) opacity-[0.24] dark:block" />
             <div className="relative mx-auto max-w-[40rem]">
                 <h2
                     id="closing-heading"

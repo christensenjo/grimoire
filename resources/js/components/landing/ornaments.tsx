@@ -98,12 +98,12 @@ export function FolioDivider({ className }: { className?: string }) {
                             y1={previous.y + (point.y - previous.y) * inset}
                             x2={point.x - (point.x - previous.x) * inset}
                             y2={point.y - (point.y - previous.y) * inset}
-                            strokeOpacity={0.35}
+                            strokeOpacity={0.52}
                             vectorEffect="non-scaling-stroke"
                         />
                     );
                 })}
-                <g strokeOpacity={0.8}>
+                <g>
                     {constellation.map((point) => (
                         <AlchemyGlyph
                             key={point.glyph}

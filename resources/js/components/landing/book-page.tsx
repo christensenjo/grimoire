@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { Ref } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -92,7 +93,7 @@ export function BookPage({ setting, side, live = false, blooming }: BookPageProp
             inert={!live}
             aria-hidden={!live}
         >
-            {side === 'left' ? <SquaredCircle className="-top-40 -left-44 hidden size-150 text-(--landing-brass) opacity-[0.09] dark:block" /> : null}
+            {side === 'left' ? <SquaredCircle className="-top-40 -left-44 hidden size-150 text-(--landing-brass) opacity-[0.15] dark:block" /> : null}
             <Painting
                 setting={setting}
                 blooming={blooming}
@@ -108,6 +109,25 @@ export function BookPage({ setting, side, live = false, blooming }: BookPageProp
                     live={live}
                 />
             </div>
+        </div>
+    );
+}
+
+/**
+ * Bare paper laid over the reverse of a turning leaf, so nothing competes with the curl.
+ * It fades to reveal the page beneath, which is far cheaper than fading that page in.
+ */
+export function LeafReverse({ setting, ref }: { setting: HeroSetting; ref: Ref<HTMLDivElement> }) {
+    return (
+        <div
+            ref={ref}
+            aria-hidden="true"
+            className="landing-reverse absolute inset-0 z-20"
+        >
+            <p className="absolute bottom-[11%] left-[13%] flex items-center gap-3 font-serif text-lg text-(--landing-muted) opacity-55">
+                {setting.folio}
+                <span className="h-px w-16 bg-current opacity-50" />
+            </p>
         </div>
     );
 }

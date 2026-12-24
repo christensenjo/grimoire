@@ -4,7 +4,7 @@ import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react'
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import { BookPage } from './book-page';
+import { BookPage, LeafReverse } from './book-page';
 import { heroSettings } from './hero-settings';
 import { useBookPages } from './use-book-pages';
 import { useWatercolor } from './use-watercolor';
@@ -51,6 +51,7 @@ export function BookHero() {
     const flap = useRef<HTMLDivElement>(null);
     const cast = useRef<HTMLDivElement>(null);
     const crease = useRef<HTMLDivElement>(null);
+    const veil = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
     const grab = useRef<Grab | null>(null);
     const suppressClick = useRef(false);
@@ -63,6 +64,7 @@ export function BookHero() {
         flap,
         cast,
         crease,
+        veil,
     });
     const shown = blooming ?? lower;
     const current = heroSettings[shown];
@@ -236,20 +238,27 @@ export function BookHero() {
                                 blooming={blooming === lower}
                             />
                         </div>
-                        <div className="landing-flap pointer-events-none absolute inset-0 z-20">
-                            <div
-                                ref={flap}
-                                className="invisible absolute inset-0 origin-top-left overflow-hidden"
-                            >
-                                <BookPage
-                                    setting={heroSettings[upper]}
-                                    side="left"
-                                    blooming={blooming === upper}
-                                />
+                        {/* As wide as the open spread, so a lifted leaf never strays past the cover. */}
+                        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-full overflow-hidden md:w-[200%]">
+                            <div className="landing-flap absolute inset-y-0 right-0 w-full md:w-1/2">
                                 <div
-                                    ref={crease}
-                                    className="landing-shade landing-shade-crease"
-                                />
+                                    ref={flap}
+                                    className="invisible absolute inset-0 origin-top-left overflow-hidden"
+                                >
+                                    <BookPage
+                                        setting={heroSettings[upper]}
+                                        side="left"
+                                        blooming={blooming === upper}
+                                    />
+                                    <LeafReverse
+                                        ref={veil}
+                                        setting={heroSettings[upper]}
+                                    />
+                                    <div
+                                        ref={crease}
+                                        className="landing-shade landing-shade-crease z-30"
+                                    />
+                                </div>
                             </div>
                         </div>
                         <div className="absolute right-0 bottom-0 z-30">
@@ -289,9 +298,9 @@ export function BookHero() {
                     aria-live="polite"
                     className="min-w-0 text-sm text-(--landing-muted)"
                 >
-                    <span className="block font-serif text-lg leading-snug text-balance text-(--landing-ink) md:inline">{current.name}</span>
+                    <span className="block font-serif text-lg leading-snug text-balance text-(--landing-ink) lg:inline">{current.name}</span>
                     <span className="hidden md:inline">
-                        <span className="mx-2.5 opacity-40">/</span>
+                        <span className="mx-2.5 hidden opacity-40 lg:inline">/</span>
                         {current.place}
                         <span className="mx-2.5 opacity-40">/</span>
                     </span>
