@@ -31,6 +31,10 @@ Route::get('/pricing', function () {
     return Inertia::render('pricing');
 })->name('pricing');
 
+Route::get('/explore/world-loom', function () {
+    return Inertia::render('explore/world-loom');
+})->name('explore.world-loom');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('components', function () {
         return Inertia::render('components');
