@@ -31,6 +31,15 @@ Route::get('/pricing', function () {
     return Inertia::render('pricing');
 })->name('pricing');
 
+Route::get('/explore/brand', function (Request $request) {
+    $direction = $request->query('direction');
+
+    return Inertia::render('explore/brand', [
+        'mode' => $request->query('mode') === 'night' ? 'night' : 'day',
+        'direction' => in_array($direction, ['a', 'b', 'c', 'd'], true) ? $direction : 'a',
+    ]);
+})->name('explore.brand');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('components', function () {
         return Inertia::render('components');
