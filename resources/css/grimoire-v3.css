@@ -1,0 +1,275 @@
+/*
+ * Grimoire v3 "Studio" token layer.
+ *
+ * Three anchors, nothing else: Blood #5C1E27 (action), Jet #13181B (ink / night),
+ * Parchment #F8F7F2 (paper / day). Each raw scale is pinned so its 500 step is the anchor.
+ * Jet spans only ink tones and Parchment only paper tones; together they cover the value range.
+ *
+ * Semantic tokens live on `.gv3` and switch with `data-mode="day" | "night"`, so legacy pages
+ * that never render a `.gv3` element are untouched. Utilities are prefixed `v3-` to avoid the
+ * legacy `blood`, `jet`, and `parchment` theme names in app.css.
+ *
+ * Every color is a literal hex value so the workbench can read computed values and report
+ * exact contrast ratios. Scales were generated as OKLCH lightness ramps around each anchor.
+ */
+
+:root {
+    /* Blood: action and active state. 500 is the anchor. */
+    --v3-blood-50: #fdf3f3;
+    --v3-blood-100: #f8e4e5;
+    --v3-blood-200: #ecc8ca;
+    --v3-blood-300: #cf979a;
+    --v3-blood-400: #814248;
+    --v3-blood-500: #5c1e27;
+    --v3-blood-600: #4f151e;
+    --v3-blood-700: #400e17;
+    --v3-blood-800: #32080f;
+    --v3-blood-900: #230409;
+    --v3-blood-950: #170104;
+
+    /* Jet: ink tones only. Lower steps lift toward slate; higher steps sink toward black. */
+    --v3-jet-50: #798287;
+    --v3-jet-100: #565f64;
+    --v3-jet-200: #3a4145;
+    --v3-jet-300: #282f33;
+    --v3-jet-400: #1d2326;
+    --v3-jet-500: #13181b;
+    --v3-jet-600: #0d1215;
+    --v3-jet-700: #090d0f;
+    --v3-jet-800: #05080a;
+    --v3-jet-900: #030405;
+    --v3-jet-950: #010202;
+
+    /* Parchment: paper tones only. Lower steps brighten toward white; higher steps age toward stone. */
+    --v3-parchment-50: #fefdfc;
+    --v3-parchment-100: #fcfcf9;
+    --v3-parchment-200: #fbfaf7;
+    --v3-parchment-300: #faf9f5;
+    --v3-parchment-400: #f9f8f4;
+    --v3-parchment-500: #f8f7f2;
+    --v3-parchment-600: #eeede6;
+    --v3-parchment-700: #e0ded5;
+    --v3-parchment-800: #cac8bc;
+    --v3-parchment-900: #aaa89d;
+    --v3-parchment-950: #88867c;
+
+    /* Status pigments, named for historical mineral pigments, kept low-chroma. */
+    --v3-verdigris-day: #276553;
+    --v3-verdigris-day-subtle: #e5f4ef;
+    --v3-verdigris-day-line: #aacdc1;
+    --v3-verdigris-night: #a0d0c0;
+    --v3-verdigris-night-subtle: #152620;
+    --v3-verdigris-night-line: #2a4a40;
+
+    --v3-ochre-day: #755010;
+    --v3-ochre-day-subtle: #f9eee0;
+    --v3-ochre-day-line: #d9c09e;
+    --v3-ochre-night: #e0be90;
+    --v3-ochre-night-subtle: #2b1f10;
+    --v3-ochre-night-line: #533e20;
+
+    --v3-lapis-day: #385984;
+    --v3-lapis-day-subtle: #e7f1fe;
+    --v3-lapis-day-line: #b0c6e3;
+    --v3-lapis-night: #a9c7ee;
+    --v3-lapis-night-subtle: #18222f;
+    --v3-lapis-night-line: #31445c;
+
+    --v3-cinnabar-day: #8f392a;
+    --v3-cinnabar-day-subtle: #ffebe7;
+    --v3-cinnabar-day-line: #efb4a7;
+    --v3-cinnabar-night: #fcad9d;
+    --v3-cinnabar-night-subtle: #331a15;
+    --v3-cinnabar-night-line: #633329;
+}
+
+/* Day: Parchment surfaces, Jet ink, Blood 500 action. */
+.gv3,
+.gv3[data-mode='day'] {
+    color-scheme: light;
+
+    --surface-canvas: var(--v3-parchment-500);
+    --surface-panel: var(--v3-parchment-200);
+    --surface-elevated: var(--v3-parchment-50);
+    --surface-sunken: var(--v3-parchment-600);
+
+    --ink-primary: var(--v3-jet-500);
+    --ink-secondary: var(--v3-jet-200);
+    --ink-muted: var(--v3-jet-100);
+
+    --border-hairline: var(--v3-parchment-700);
+    --border-strong: var(--v3-jet-50);
+
+    --accent-blood: var(--v3-blood-500);
+    --accent-blood-hover: var(--v3-blood-600);
+    --accent-blood-subtle: var(--v3-blood-50);
+    --accent-blood-ink: var(--v3-blood-500);
+    --ink-on-accent: var(--v3-parchment-500);
+
+    --ring-focus: var(--v3-blood-400);
+
+    --status-success: var(--v3-verdigris-day);
+    --status-success-subtle: var(--v3-verdigris-day-subtle);
+    --status-success-line: var(--v3-verdigris-day-line);
+    --status-warning: var(--v3-ochre-day);
+    --status-warning-subtle: var(--v3-ochre-day-subtle);
+    --status-warning-line: var(--v3-ochre-day-line);
+    --status-info: var(--v3-lapis-day);
+    --status-info-subtle: var(--v3-lapis-day-subtle);
+    --status-info-line: var(--v3-lapis-day-line);
+    --status-danger: var(--v3-cinnabar-day);
+    --status-danger-subtle: var(--v3-cinnabar-day-subtle);
+    --status-danger-line: var(--v3-cinnabar-day-line);
+
+    --scrim: rgb(19 24 27 / 0.32);
+    --overlay-shadow: 0 18px 40px -24px rgb(19 24 27 / 0.45);
+}
+
+/* Night: Jet surfaces, Parchment ink, Blood lifted one step so it still reads against Jet. */
+.gv3[data-mode='night'] {
+    color-scheme: dark;
+
+    --surface-canvas: var(--v3-jet-500);
+    --surface-panel: var(--v3-jet-400);
+    --surface-elevated: var(--v3-jet-300);
+    --surface-sunken: var(--v3-jet-600);
+
+    --ink-primary: var(--v3-parchment-500);
+    --ink-secondary: var(--v3-parchment-800);
+    --ink-muted: var(--v3-parchment-900);
+
+    --border-hairline: var(--v3-jet-200);
+    --border-strong: var(--v3-jet-50);
+
+    --accent-blood: var(--v3-blood-400);
+    --accent-blood-hover: var(--v3-blood-500);
+    --accent-blood-subtle: var(--v3-blood-900);
+    --accent-blood-ink: var(--v3-blood-300);
+    --ink-on-accent: var(--v3-parchment-500);
+
+    --ring-focus: var(--v3-blood-300);
+
+    --status-success: var(--v3-verdigris-night);
+    --status-success-subtle: var(--v3-verdigris-night-subtle);
+    --status-success-line: var(--v3-verdigris-night-line);
+    --status-warning: var(--v3-ochre-night);
+    --status-warning-subtle: var(--v3-ochre-night-subtle);
+    --status-warning-line: var(--v3-ochre-night-line);
+    --status-info: var(--v3-lapis-night);
+    --status-info-subtle: var(--v3-lapis-night-subtle);
+    --status-info-line: var(--v3-lapis-night-line);
+    --status-danger: var(--v3-cinnabar-night);
+    --status-danger-subtle: var(--v3-cinnabar-night-subtle);
+    --status-danger-line: var(--v3-cinnabar-night-line);
+
+    --scrim: rgb(1 2 2 / 0.6);
+    --overlay-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.9);
+}
+
+/* Typography and geometry, shared by both modes. */
+.gv3 {
+    /* Restores a true 4px grid inside v3 (legacy app.css sets 0.26rem). */
+    --spacing: 0.25rem;
+
+    --v3-font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --v3-font-serif: 'dutch-mediaeval-pro', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --v3-font-blackletter: 'ltc-goudy-text-pro', 'dutch-mediaeval-pro', Georgia, serif;
+    --font-heading: var(--v3-font-serif);
+}
+
+.gv3[data-heading='goudy'] {
+    --font-heading: var(--v3-font-blackletter);
+}
+
+.gv3[data-heading='geist'] {
+    --font-heading: var(--v3-font-sans);
+}
+
+/* Base rules sit in the base layer so component utilities (outline-none, outline-1) can override them. */
+@layer base {
+    .gv3 {
+        font-family: var(--v3-font-sans);
+        font-feature-settings: 'ss01', 'cv11';
+        background-color: var(--surface-canvas);
+        color: var(--ink-primary);
+    }
+
+    .gv3 ::selection {
+        background-color: var(--accent-blood);
+        color: var(--ink-on-accent);
+    }
+
+    /* One focus treatment for every interactive v3 element. */
+    .gv3 :focus-visible {
+        outline: 2px solid var(--ring-focus);
+        outline-offset: 2px;
+    }
+}
+
+@theme inline {
+    --color-v3-canvas: var(--surface-canvas);
+    --color-v3-panel: var(--surface-panel);
+    --color-v3-elevated: var(--surface-elevated);
+    --color-v3-sunken: var(--surface-sunken);
+
+    --color-v3-ink: var(--ink-primary);
+    --color-v3-ink-secondary: var(--ink-secondary);
+    --color-v3-ink-muted: var(--ink-muted);
+    --color-v3-on-accent: var(--ink-on-accent);
+
+    --color-v3-hairline: var(--border-hairline);
+    --color-v3-strong: var(--border-strong);
+
+    --color-v3-accent: var(--accent-blood);
+    --color-v3-accent-hover: var(--accent-blood-hover);
+    --color-v3-accent-subtle: var(--accent-blood-subtle);
+    --color-v3-accent-ink: var(--accent-blood-ink);
+    --color-v3-focus: var(--ring-focus);
+
+    --color-v3-success: var(--status-success);
+    --color-v3-success-subtle: var(--status-success-subtle);
+    --color-v3-success-line: var(--status-success-line);
+    --color-v3-warning: var(--status-warning);
+    --color-v3-warning-subtle: var(--status-warning-subtle);
+    --color-v3-warning-line: var(--status-warning-line);
+    --color-v3-info: var(--status-info);
+    --color-v3-info-subtle: var(--status-info-subtle);
+    --color-v3-info-line: var(--status-info-line);
+    --color-v3-danger: var(--status-danger);
+    --color-v3-danger-subtle: var(--status-danger-subtle);
+    --color-v3-danger-line: var(--status-danger-line);
+    --color-v3-scrim: var(--scrim);
+
+    --font-v3-sans: var(--v3-font-sans);
+    --font-v3-serif: var(--v3-font-serif);
+    --font-v3-blackletter: var(--v3-font-blackletter);
+    --font-v3-heading: var(--font-heading);
+
+    /* Architectural radii: hairline corners, never pills except for status dots. */
+    --radius-v3-xs: 2px;
+    --radius-v3-sm: 4px;
+    --radius-v3-md: 6px;
+
+    /* The only shadow in v3: floating layers must separate from arbitrary content beneath them. */
+    --shadow-v3-overlay: var(--overlay-shadow);
+
+    /* Type scale: 15px body on a 1.2 ratio, line heights snapped to the 4px grid. */
+    --text-v3-caption: 0.75rem;
+    --text-v3-caption--line-height: 1rem;
+    --text-v3-small: 0.8125rem;
+    --text-v3-small--line-height: 1.25rem;
+    --text-v3-body: 0.9375rem;
+    --text-v3-body--line-height: 1.5rem;
+    --text-v3-lead: 1.125rem;
+    --text-v3-lead--line-height: 1.75rem;
+    --text-v3-h4: 1.3125rem;
+    --text-v3-h4--line-height: 1.75rem;
+    --text-v3-h3: 1.625rem;
+    --text-v3-h3--line-height: 2rem;
+    --text-v3-h2: 2.125rem;
+    --text-v3-h2--line-height: 2.5rem;
+    --text-v3-h1: 2.875rem;
+    --text-v3-h1--line-height: 3rem;
+    --text-v3-display: 4rem;
+    --text-v3-display--line-height: 4rem;
+}

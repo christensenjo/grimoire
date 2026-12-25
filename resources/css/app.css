@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './grimoire-v3.css';
 
 @plugin 'tailwindcss-animate';
 
