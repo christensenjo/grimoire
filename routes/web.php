@@ -15,6 +15,10 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
+Route::get('/explore/landing-studio', function () {
+    return Inertia::render('welcome');
+})->name('explore.landing-studio');
+
 Route::get('/features', function () {
     return Inertia::render('features');
 })->name('features');
