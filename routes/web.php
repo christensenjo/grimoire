@@ -31,6 +31,10 @@ Route::get('/pricing', function () {
     return Inertia::render('pricing');
 })->name('pricing');
 
+Route::get('/explore/workspace', function () {
+    return Inertia::render('explore/workspace');
+})->name('explore.workspace');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('components', function () {
         return Inertia::render('components');

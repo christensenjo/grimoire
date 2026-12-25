@@ -1,0 +1,215 @@
+/*
+ * Workspace Studio (v3) tokens.
+ *
+ * Scoped to `--st-*` custom properties so the exploration can live beside the
+ * starter-kit theme in app.css without changing it. Day uses Parchment as the
+ * surface and Jet as ink; Night swaps those roles. Blood stays the one accent.
+ */
+:root {
+    --st-blood: #5c1e27;
+    --st-jet: #13181b;
+    --st-parchment: #f8f7f2;
+
+    --st-surface: var(--st-parchment);
+    --st-rail: #f2f0e8;
+    --st-raised: #fdfcf9;
+    --st-ink: var(--st-jet);
+    --st-ink-soft: color-mix(in oklab, var(--st-jet) 72%, transparent);
+    --st-ink-muted: color-mix(in oklab, var(--st-jet) 52%, transparent);
+    --st-hairline: color-mix(in oklab, var(--st-jet) 11%, transparent);
+    --st-hairline-strong: color-mix(in oklab, var(--st-jet) 22%, transparent);
+    --st-hover: color-mix(in oklab, var(--st-jet) 5%, transparent);
+    --st-accent: var(--st-blood);
+    --st-accent-text: var(--st-blood);
+    --st-accent-soft: color-mix(in oklab, var(--st-blood) 8%, transparent);
+    --st-accent-line: color-mix(in oklab, var(--st-blood) 35%, transparent);
+    --st-on-accent: var(--st-parchment);
+    --st-shadow: 0 1px 0 color-mix(in oklab, var(--st-jet) 4%, transparent), 0 18px 40px -18px color-mix(in oklab, var(--st-jet) 28%, transparent);
+    --st-scrim: color-mix(in oklab, var(--st-jet) 18%, transparent);
+}
+
+.dark {
+    --st-surface: var(--st-jet);
+    --st-rail: #0f1315;
+    --st-raised: #1a2024;
+    --st-ink: var(--st-parchment);
+    --st-ink-soft: color-mix(in oklab, var(--st-parchment) 78%, transparent);
+    --st-ink-muted: color-mix(in oklab, var(--st-parchment) 54%, transparent);
+    --st-hairline: color-mix(in oklab, var(--st-parchment) 10%, transparent);
+    --st-hairline-strong: color-mix(in oklab, var(--st-parchment) 20%, transparent);
+    --st-hover: color-mix(in oklab, var(--st-parchment) 5%, transparent);
+    /* Blood 500 is too dark to read as text on Jet; Night lifts it for text and lines only. */
+    --st-accent-text: #d9a1a9;
+    --st-accent-soft: color-mix(in oklab, #b04a5a 18%, transparent);
+    --st-accent-line: color-mix(in oklab, #d9a1a9 45%, transparent);
+    --st-shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 24px 48px -20px rgb(0 0 0 / 0.7);
+    --st-scrim: rgb(0 0 0 / 0.45);
+}
+
+.studio-root {
+    background: var(--st-surface);
+    color: var(--st-ink);
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+}
+
+.studio-root ::selection {
+    background: color-mix(in oklab, var(--st-blood) 22%, transparent);
+}
+
+.studio-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--st-hairline-strong) transparent;
+}
+
+/* Editorial prose: the File body. */
+.studio-prose {
+    color: var(--st-ink);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+
+.studio-prose:focus {
+    outline: none;
+}
+
+.studio-prose > * + * {
+    margin-top: 1.1em;
+}
+
+.studio-prose h2,
+.studio-prose h3 {
+    font-family: 'dutch-mediaeval-pro', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.25;
+}
+
+.studio-prose h2 {
+    margin-top: 2em;
+    font-size: 1.6rem;
+}
+
+.studio-prose h3 {
+    margin-top: 1.6em;
+    font-size: 1.25rem;
+}
+
+.studio-prose ul {
+    list-style: none;
+    padding-left: 1.25rem;
+}
+
+.studio-prose ul > li {
+    position: relative;
+}
+
+/* A small open diamond instead of a disc: the hairline-diagram motif. */
+.studio-prose ul > li::before {
+    content: '';
+    position: absolute;
+    left: -1.05rem;
+    top: 0.72em;
+    width: 0.38rem;
+    height: 0.38rem;
+    border: 1px solid var(--st-accent-line);
+    transform: rotate(45deg);
+}
+
+.studio-prose ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+}
+
+.studio-prose li > p {
+    margin: 0;
+}
+
+.studio-prose li + li {
+    margin-top: 0.35em;
+}
+
+.studio-prose blockquote {
+    border-left: 1px solid var(--st-accent-line);
+    color: var(--st-ink-soft);
+    font-family: 'dutch-mediaeval-pro', Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    padding-left: 1.25rem;
+}
+
+.studio-prose strong {
+    font-weight: 600;
+}
+
+.studio-prose img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.5rem 0;
+    border: 1px solid var(--st-hairline-strong);
+    border-radius: 2px;
+    background: var(--st-raised);
+}
+
+.studio-prose [data-wiki-link] {
+    border-radius: 3px;
+    background: var(--st-accent-soft);
+    box-shadow: inset 0 -1px 0 var(--st-accent-line);
+    color: var(--st-accent-text);
+    cursor: pointer;
+    padding: 0.05em 0.3em;
+    text-decoration: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+        background-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.studio-prose [data-wiki-link]::before {
+    content: '[[';
+    opacity: 0.4;
+    font-size: 0.8em;
+    margin-right: 0.08em;
+}
+
+.studio-prose [data-wiki-link]::after {
+    content: ']]';
+    opacity: 0.4;
+    font-size: 0.8em;
+    margin-left: 0.08em;
+}
+
+.studio-prose a[data-wiki-link]:hover {
+    background: color-mix(in oklab, var(--st-blood) 14%, transparent);
+    box-shadow: inset 0 -1px 0 var(--st-accent-text);
+}
+
+.studio-prose [data-wiki-link-broken] {
+    background: transparent;
+    box-shadow: inset 0 -1px 0 var(--st-hairline-strong);
+    color: var(--st-ink-muted);
+    cursor: not-allowed;
+}
+
+.studio-prose p.is-editor-empty:first-child::before {
+    color: var(--st-ink-muted);
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .studio-root *,
+    .studio-overlay * {
+        transition-duration: 0ms !important;
+        animation-duration: 0ms !important;
+    }
+}
+
+/* A bright plate in a dark room glares; Night dims images slightly. */
+.dark .studio-prose img {
+    filter: brightness(0.88);
+}

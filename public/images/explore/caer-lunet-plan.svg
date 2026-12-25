@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Plan of Caer Lunet</title>
+  <desc id="desc">A hairline plan of a tidal city: three concentric walls, seven radial streets, a channel cutting from the sea, and a compass rose.</desc>
+  <rect width="960" height="520" fill="#F8F7F2"/>
+  <g fill="none" stroke="#13181B" stroke-width="1" stroke-linecap="round">
+    <!-- Frame -->
+    <rect x="24.5" y="24.5" width="911" height="471" stroke-opacity="0.35"/>
+    <rect x="32.5" y="32.5" width="895" height="455" stroke-opacity="0.15"/>
+    <!-- Sea and tide lines -->
+    <path d="M32 380 C 200 360, 330 410, 480 392 S 760 360, 928 384" stroke-opacity="0.35"/>
+    <path d="M32 404 C 210 386, 340 432, 480 416 S 770 386, 928 408" stroke-opacity="0.22"/>
+    <path d="M32 428 C 220 410, 350 456, 480 440 S 780 410, 928 432" stroke-opacity="0.14"/>
+    <!-- Walls -->
+    <circle cx="480" cy="236" r="164" stroke-opacity="0.8"/>
+    <circle cx="480" cy="236" r="112" stroke-opacity="0.6"/>
+    <circle cx="480" cy="236" r="56" stroke-opacity="0.6"/>
+    <circle cx="480" cy="236" r="6" fill="#5C1E27" stroke="#5C1E27"/>
+    <!-- Seven radial streets -->
+    <g stroke-opacity="0.45">
+      <path d="M480 180 L480 72"/>
+      <path d="M523.8 201.1 L608.2 133.8"/>
+      <path d="M534.6 248.5 L639.9 272.5"/>
+      <path d="M504.3 286.5 L551.2 383.8"/>
+      <path d="M455.7 286.5 L408.8 383.8"/>
+      <path d="M425.4 248.5 L320.1 272.5"/>
+      <path d="M436.2 201.1 L351.8 133.8"/>
+    </g>
+    <!-- Tidal channel -->
+    <path d="M480 400 C 482 360, 500 330, 492 292" stroke="#5C1E27" stroke-opacity="0.85"/>
+    <path d="M468 400 C 470 360, 488 330, 480 292" stroke="#5C1E27" stroke-opacity="0.45"/>
+    <!-- Gate marks -->
+    <g stroke-opacity="0.8">
+      <path d="M474 72 h12"/>
+      <path d="M604.5 129 l7.5 9.4"/>
+      <path d="M638.5 266.6 l2.7 11.7"/>
+      <path d="M318.8 266.6 l2.7 11.7"/>
+      <path d="M348 138.4 l7.5 -9.4"/>
+    </g>
+    <!-- Compass rose -->
+    <g transform="translate(820 120)" stroke-opacity="0.7">
+      <circle r="34" stroke-opacity="0.35"/>
+      <circle r="22" stroke-opacity="0.25"/>
+      <path d="M0 -46 L6 0 L0 46 L-6 0 Z"/>
+      <path d="M-46 0 L0 6 L46 0 L0 -6 Z" stroke-opacity="0.4"/>
+    </g>
+    <!-- Scale bar -->
+    <path d="M96 460 h160 M96 455 v10 M136 457 v6 M176 455 v10 M216 457 v6 M256 455 v10" stroke-opacity="0.6"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#13181B">
+    <text x="820" y="62" font-size="14" text-anchor="middle" fill-opacity="0.7">N</text>
+    <text x="72" y="84" font-size="26" letter-spacing="1">Caer Lunet</text>
+    <text x="72" y="108" font-size="13" font-style="italic" fill-opacity="0.6">The city of three walls and one tide</text>
+    <text x="96" y="484" font-size="11" fill-opacity="0.55" letter-spacing="2">0   ·   1 LEAGUE</text>
+    <text x="506" y="232" font-size="12" fill-opacity="0.75" font-style="italic">The Lantern</text>
+    <text x="580" y="372" font-size="12" fill-opacity="0.6" font-style="italic">Brine Exchange</text>
+    <text x="500" y="470" font-size="12" fill-opacity="0.6" font-style="italic">Tide Gate</text>
+  </g>
+</svg>
